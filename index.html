@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Birthday Surprise 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow-y:scroll;
+  scroll-snap-type:y mandatory;
+  background:#fff7e6;
+}
+
+section{
+  height:100vh;
+  scroll-snap-align:start;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+/* FLOATING HEARTS BACKGROUND */
+.hearts{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.heart{
+  position:absolute;
+  color:#ff6b81;
+  animation:float 7s linear infinite;
+  opacity:0;
+}
+@keyframes float{
+  0%{transform:translateY(110vh) scale(.7);opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-10vh) scale(1.3);opacity:0}
+}
+
+/* PAGE 1 */
+.page1{
+  background:linear-gradient(180deg,#fff4d6,#ffe6f0);
+  flex-direction:column;
+  text-align:center;
+}
+
+/* TYPING */
+.page1 h1{
+  font-family:'Pacifico',cursive;
+  font-size:2.7rem;
+  color:#b44cff;
+  z-index:2;
+  white-space:nowrap;
+  border-right:3px solid #b44cff;
+  padding-right:6px;
+  animation:blink 0.8s infinite;
+}
+@keyframes blink{
+  50%{border-color:transparent;}
+}
+
+.page1 p{
+  margin-top:12px;
+  color:#555;
+  z-index:2;
+}
+
+.btn{
+  margin-top:30px;
+  padding:14px 34px;
+  border-radius:30px;
+  background:#ff6b81;
+  color:white;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+  z-index:2;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+  transition:.3s;
+  display:none;
+}
+.btn.show{
+  display:inline-block;
+}
+.btn:hover{
+  transform:scale(1.08);
+}
+
+/* PAGE 2 */
+.page2{
+  background:#fff7f0;
+}
+
+.page2 h2{
+  position:absolute;
+  top:25px;
+  font-family:'Pacifico',cursive;
+  color:#ff4d6d;
+  z-index:3;
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  padding:90px 40px 40px;
+  width:100%;
+  max-width:1200px;
+  margin:auto;
+  z-index:2;
+}
+
+.card{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  cursor:pointer;
+  aspect-ratio:4/3;
+}
+
+/* HEARTS INSIDE CARD */
+.card .innerHeart{
+  position:absolute;
+  color:#ff1e7a;
+  font-size:18px;
+  animation:float 6s linear infinite;
+  opacity:0;
+  pointer-events:none;
+  z-index:5;
+}
+
+.card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+
+/* SHAKE */
+@keyframes lightShake{
+  0%{transform:rotate(0deg)}
+  25%{transform:rotate(1.5deg)}
+  50%{transform:rotate(-1.5deg)}
+  75%{transform:rotate(1deg)}
+  100%{transform:rotate(0deg)}
+}
+.card.shake{
+  animation:lightShake 0.8s ease-in-out;
+}
+
+/* PAGE 3 */
+.page3{
+  background:linear-gradient(135deg,#7f7fd5,#86a8e7,#91eae4);
+  color:white;
+}
+
+.message-box{
+  background:rgba(255,255,255,.28);
+  padding:40px 45px;
+  border-radius:26px;
+  max-width:700px;
+  width:90%;
+  text-align:center;
+  z-index:2;
+  backdrop-filter:blur(6px);
+}
+
+.message-box h2{
+  font-family:'Pacifico',cursive;
+  margin-bottom:20px;
+  font-size:2rem;
+}
+
+.message-box p{
+  line-height:1.7;
+  font-size:15.5px;
+}
+
+/* PAGE 4 - FINAL */
+.page4{
+  background:linear-gradient(120deg,#ff9a9e,#fecfef);
+  display:flex;
+  justify-content:space-between;
+  padding:0 60px;
+}
+
+/* Text animation */
+.final-text{
+  width:50%;
+  font-family:'Pacifico',cursive;
+  font-size:2.2rem;
+  color:white;
+  text-shadow:0 0 15px white;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px #fff;}
+  to{text-shadow:0 0 25px #fff;}
+}
+
+/* Image */
+.final-img{
+  width:40%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.final-img img{
+  width:330px;
+  border-radius:30px;
+  box-shadow:0 0 25px rgba(0,0,0,.3);
+}
+
+/* Balloons */
+.balloon{
+  position:absolute;
+  width:40px;
+  animation:fly 8s linear infinite;
+}
+@keyframes fly{
+  0%{transform:translateY(100vh) rotate(0deg);}
+  100%{transform:translateY(-120vh) rotate(20deg);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page1">
+  <div class="hearts"></div>
+  <h1 id="typing"></h1>
+  <p>Today is all about celebrating you and the joy you bring to my life</p>
+  <button class="btn" id="startBtn" onclick="scrollToPage(2)">Start the Celebration 🎉</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page2">
+  <div class="hearts"></div>
+  <h2>Our Beautiful Memories 💗</h2>
+
+  <div class="gallery">
+
+    <div class="card"><img src="me_and_her1.jpeg"></div>
+    <div class="card"><img src="she3.jpeg"></div>
+    <div class="card"><img src="me_and_her2.jpeg"></div>
+    <div class="card"><img src="she9-p.jpeg"></div>
+    <div class="card"><img src="she5-t.jpeg"></div>
+    <div class="card"><img src="she4.jpeg"></div>
+
+  </div>
+</section>
+
+
+<!-- PAGE 3 -->
+<section class="page3">
+  <div class="hearts"></div>
+  <div class="message-box">
+    <h2>A Special Message for You 💌</h2>
+    <p>
+      You make my world shine a little brighter just by being in it.
+      Every smile of yours feels like a gift made just for me.
+      Thank you for loving me, understanding me, and always standing by my side ❤️
+      <br><br>
+      I like you so much… you feel like a second mother to me.
+      After you leave, I know I will miss you deeply.
+      Your love, care, and support stay in my heart forever.
+      <br><br>
+      I will always love you and wish endless happiness for you,
+      today and always 💖✨
+    </p>
+  </div>
+</section>
+
+<!-- PAGE 4 FINAL -->
+<section class="page4">
+  <div class="hearts"></div>
+
+  <!-- Text -->
+  <div class="final-text">
+    Once Again…<br>
+    💖 Happy Birthday, My Dear 💖<br>
+    Love You Forever ✨
+  </div>
+
+  <!-- Image -->
+  <div class="final-img">
+    <img src="final_1.jpeg">
+  </div>
+
+  <!-- Balloons -->
+  <!-- <img src="she1.jpeg" class="balloon" style="left:10%;">
+  <img src="she3.jpeg" class="balloon" style="left:40%;">
+  <img src="final_1.jpeg" class="balloon" style="left:70%;"> -->
+</section>
+
+
+<script>
+/* TYPING */
+const text="Happy Birthday, Jeevi! 💕";
+const typing=document.getElementById("typing");
+const btn=document.getElementById("startBtn");
+let i=0;
+
+function typeText(){
+  if(i<text.length){
+    typing.textContent+=text.charAt(i);
+    i++;
+    setTimeout(typeText,120);
+  }else{
+    btn.classList.add("show");
+  }
+}
+typeText();
+
+/* SCROLL + SHAKE */
+function scrollToPage(page){
+  window.scrollTo({top:(page-1)*innerHeight,behavior:"smooth"});
+
+  /* add shake + hearts inside cards */
+  document.querySelectorAll(".card").forEach((c,idx)=>{
+    setTimeout(()=>{
+      c.classList.add("shake");
+
+      /* create hearts inside image */
+      const h=document.createElement("div");
+      h.className="innerHeart";
+      h.innerHTML="❤";
+      h.style.left=Math.random()*80+"%";
+      h.style.top=Math.random()*80+"%";
+      c.appendChild(h);
+
+      setTimeout(()=>h.remove(),6000);
+
+    },idx*200);
+  });
+}
+
+/* HEARTS BACKGROUND */
+document.querySelectorAll(".hearts").forEach(c=>{
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*20+14+"px";
+    c.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  },350);
+});
+</script>
+
+</body>
+</html>
